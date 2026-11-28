@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Robux Virus Example</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:"Trebuchet MS",Verdana,sans-serif}
+.screen{display:none;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:14px 28px;font-weight:700;font-size:1.05rem}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+input{font:inherit;padding:14px 16px;border-radius:10px;border:3px solid #2a3b8f;font-size:1.2rem;text-align:center;width:min(320px,90vw)}
+
+/* warning */
+#warn{background:#14110a}
+#warn .box{max-width:560px;border:4px solid #ffcc00;border-radius:14px;padding:28px;background:#1d1809}
+#warn h1{color:#ffcc00;font-size:1.8rem;margin-bottom:14px}
+#warn p{line-height:1.5;margin-bottom:14px;color:#f3ead0}
+#warn .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.b-go{background:#ffcc00;color:#111}
+.b-safe{background:#2b2b2b;color:#fff;border:2px solid #ffcc00}
+
+/* scam pages */
+.scam{background:radial-gradient(circle at 50% 30%,#2b4bd6 0%,#142063 55%,#0a0f33 100%)}
+.coin{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a0,#ffc400 55%,#b87900);border:6px solid #8a5a00;display:flex;align-items:center;justify-content:center;font:900 2.6rem Impact,"Arial Black",sans-serif;color:#7a4a00;box-shadow:0 0 40px #ffcc0099;margin-bottom:14px}
+.scam h1{font:900 clamp(2.6rem,9vw,5rem) Impact,"Arial Black",sans-serif;color:#ffe14d;text-shadow:4px 4px 0 #b30000;letter-spacing:2px}
+.scam h2{font-size:1.5rem;margin:10px 0 18px;max-width:600px}
+.scam p{margin-bottom:16px;max-width:520px;line-height:1.45}
+.b-claim{background:#22c55e;color:#fff;font-size:1.5rem;padding:18px 46px;box-shadow:0 6px 0 #0f7a36;animation:bump 1.2s infinite}
+@keyframes bump{50%{transform:scale(1.06)}}
+.timer{background:#b30000;padding:6px 14px;border-radius:8px;font-weight:700;margin-bottom:14px}
+#ticker{position:absolute;bottom:34px;font-size:.95rem;color:#cfe0ff;min-height:1.3em}
+.tiny{position:absolute;bottom:10px;font-size:.72rem;color:#9fb2ea;max-width:92vw}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px;max-width:520px}
+.chip{background:#ffffff1f;color:#fff;border:2px solid #ffffff55;padding:8px 14px;font-size:.95rem}
+.b-next{background:#22c55e;color:#fff;margin-top:14px}
+.hint{color:#ff9d9d;min-height:1.3em;margin-top:8px}
+
+#mute{position:fixed;top:8px;right:8px;z-index:50;padding:6px 12px;font-size:.85rem;background:#000a;color:#fff;border:1px solid #fff6;border-radius:8px}
+
+/* banner ad (claim screen) */
+#s-claim{background:#000;padding:0}
+.ad{position:relative;width:min(100vw,80vh);aspect-ratio:4/5;container-type:inline-size;overflow:hidden;background:linear-gradient(#2b86dd 0%,#6fbdf0 40%,#cdeeff 78%)}
+.sky{position:absolute;inset:0;background:
+ radial-gradient(ellipse 18% 5% at 20% 70%,#fff 0 55%,#fff0 100%),
+ radial-gradient(ellipse 22% 6% at 78% 64%,#fff 0 55%,#fff0 100%),
+ radial-gradient(ellipse 14% 4% at 52% 75%,#ffffffcc 0 55%,#fff0 100%),
+ radial-gradient(ellipse 16% 4% at 90% 80%,#ffffffaa 0 55%,#fff0 100%)}
+.grass{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#5cb02a 0,#3a8a16 30%,#245c0c 100%)}
+.grass::before{content:"";position:absolute;left:0;right:0;top:-1.5cqw;height:3cqw;background:radial-gradient(circle at 50% 100%,#5cb02a 0 62%,#0000 64%) 0 0/2.6cqw 3cqw repeat-x}
+.grass::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(97deg,#0000 0 .7cqw,#0003 .7cqw 1cqw,#fff1 1cqw 1.3cqw)}
+#crowd{position:absolute;inset:0}
+.rb{position:absolute;left:var(--x);bottom:14%;width:24cqw;height:88cqw;transform:scale(var(--s,1));transform-origin:50% 100%;z-index:var(--z,2)}
+.rb *{position:absolute}
+.rb .hd{left:22%;top:0;width:56%;height:14%;background:var(--skin);border-radius:22%;box-shadow:inset 0 -.8cqw 0 #0002}
+.rb .hd::before{content:"";position:absolute;top:4.6cqw;left:3.3cqw;width:1.5cqw;height:2.1cqw;border-radius:50%;background:#1a1a1a;box-shadow:5cqw 0 0 #1a1a1a}
+.rb .hd::after{content:"";position:absolute;left:4.2cqw;top:8cqw;width:5cqw;height:2.2cqw;border-bottom:.6cqw solid #1a1a1a;border-radius:0 0 50% 50%}
+.hr{top:-.6cqw;left:-.8cqw;right:-.8cqw;height:4cqw;background:var(--hair);border-radius:35% 35% 8% 8%}
+.hat{top:-5.5cqw;left:-2cqw;right:-2cqw;height:6.5cqw;background:#7b3fa6;border-radius:45% 45% 12% 12%;box-shadow:inset 0 0 0 .5cqw #5a2a7c}
+.tr{left:20%;top:14.5%;width:60%;height:33%;background:var(--shirt);box-shadow:inset 0 -1cqw 0 #0002}
+.ar{top:14.5%;width:19%;height:31%;background:linear-gradient(var(--shirt) 0 55%,var(--skin) 55% 100%);transform-origin:50% 4%;border-radius:0 0 2cqw 2cqw}
+.ar.l{left:0;transform:rotate(var(--la))}
+.ar.r{right:0;transform:rotate(var(--ra))}
+.lg{top:47.5%;width:29%;height:52.5%;background:linear-gradient(var(--pants) 0 87%,var(--shoe) 87% 100%)}
+.lg.l{left:20%}.lg.r{left:51%}
+.sk{top:45%;left:17%;width:66%;height:9%;background:#e0609a;border-radius:0 0 30% 30%}
+.pp{top:41%;width:5.5cqw;height:5.5cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3d5,#d63384)}
+.bt{top:44%;left:20%;width:60%;height:2.5%;background:#1c1c1c}
+.ttl{left:0;right:0;text-align:center;white-space:nowrap;font-family:"Times New Roman",Times,serif;font-weight:700;color:#aef021;-webkit-text-stroke:.5cqw #5f8f00;paint-order:stroke fill;text-shadow:0 0 1cqw #0006;z-index:5;position:absolute;line-height:1}
+.ttl.a{top:4cqw;font-size:36cqw}
+.ttl.b{top:29.5cqw;font-size:28cqw;transform:scaleY(1.35);transform-origin:50% 0}
+.hex{position:absolute;left:35.5cqw;top:66cqw;width:26cqw;height:30cqw;z-index:5;filter:drop-shadow(0 0 .8cqw #0007)}
+.hex i{position:absolute;inset:0;background:#9fe01c}
+.hex .r1{clip-path:polygon(evenodd,50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%,50% 0,50% 11%,89% 30.5%,89% 69.5%,50% 89%,11% 69.5%,11% 30.5%,50% 11%)}
+.hex .r2{clip-path:polygon(evenodd,50% 21%,79% 35.5%,79% 64.5%,50% 79%,21% 64.5%,21% 35.5%,50% 21%,50% 28%,72% 39%,72% 61%,50% 72%,28% 61%,28% 39%,50% 28%)}
+.hex .dt{inset:auto;left:40%;top:43%;width:20%;height:17%;border-radius:50%}
+.go{position:absolute;right:-.5cqw;bottom:2.4cqw;z-index:6;background:none;border:0;padding:0;border-radius:0;font:700 10.2cqw/1 "Times New Roman",Times,serif;color:#1275d6;-webkit-text-stroke:.25cqw #0a3f7a;text-shadow:0 0 1cqw #fffa;cursor:pointer}
+.go:hover{text-decoration:underline}
+.strip{position:absolute;left:0;right:0;top:0;z-index:7;background:#000b;color:#fff;font-size:2.2cqw;padding:.7cqw 1cqw;text-align:center}
+
+/* mini game */
+#field{position:relative;width:min(640px,94vw);height:min(380px,55vh);border:4px solid #ffe14d;border-radius:14px;background:#0b1450;overflow:hidden;cursor:crosshair}
+.c{position:absolute;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a0,#ffc400 60%,#b87900);border:3px solid #8a5a00;font:900 1rem Impact,sans-serif;color:#7a4a00;display:flex;align-items:center;justify-content:center;padding:0}
+
+/* weird terminal */
+#s-weird{background:#05080a;align-items:flex-start;justify-content:flex-start;text-align:left;font-family:Consolas,"Courier New",monospace;color:#7dffb2}
+#log{width:100%;max-width:760px;margin:auto;font-size:1.1rem;line-height:1.8}
+#log .bad{color:#ff5a5a}
+
+/* glitch levels */
+body.g1:not(.safe) .screen.on{animation:jit .25s steps(2) infinite}
+body.g2:not(.safe) .screen.on{filter:hue-rotate(60deg) contrast(1.3)}
+body.g3:not(.safe) .screen.on{filter:invert(1) hue-rotate(150deg);animation:jit .12s steps(2) infinite}
+body.g2{cursor:not-allowed}
+@keyframes jit{0%{transform:translate(0)}25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-3px)}75%{transform:translate(-2px,-1px)}100%{transform:translate(2px,3px)}}
+
+/* fake windows */
+#s-launch{background:#2b6f8f;background:linear-gradient(135deg,#1f5f7a,#0e2f45)}
+.win{position:absolute;width:340px;max-width:88vw;background:#f0f0f0;color:#111;border:1px solid #444;box-shadow:6px 8px 0 #0006;text-align:left}
+.win .bar{background:#1b1b1b;color:#fff;padding:6px 10px;display:flex;justify-content:space-between;font-size:.85rem}
+.win .body{padding:18px;font-size:.95rem;line-height:1.4}
+.prog{height:16px;border:2px solid #555;background:#fff;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:#2e7d32}
+.win.err .body{color:#a00;font-weight:700}
+
+.gv{position:relative;height:90px;margin-bottom:10px;background:linear-gradient(#5ab0ee 0 64%,#3f9a1a 64%)}
+.gv::after{content:"";position:absolute;left:44%;bottom:34%;width:14%;height:48%;background:linear-gradient(#f2c438 0 35%,#2a58c8 35% 100%)}
+.prog.auto i{animation:fill 2.4s ease-out forwards}
+@keyframes fill{to{width:88%}}
+
+/* flash */
+#s-flash{background:#000;padding:0}
+#s-flash.pulse{animation:slow 4s ease-in-out infinite}
+@keyframes slow{0%,100%{background:#000}50%{background:#4a1010}}
+
+/* BSOD */
+#s-bsod{background:#0078d7;align-items:flex-start;justify-content:center;text-align:left;font-family:"Segoe UI",Tahoma,sans-serif;cursor:none;padding:6vw}
+#s-bsod .in{max-width:760px;margin:auto}
+#s-bsod .face{font-size:clamp(5rem,16vw,9rem);line-height:1;margin-bottom:20px}
+#s-bsod p{font-size:clamp(1.1rem,2.6vw,1.6rem);line-height:1.35;margin-bottom:22px}
+#s-bsod small{display:block;font-size:.95rem;line-height:1.5;margin-top:6px}
+.qr{width:96px;height:96px;float:left;margin:0 18px 0 0;image-rendering:pixelated}
+.qr.fb{background:repeating-conic-gradient(#fff 0 25%,#0078d7 0 50%) 0 0/24px 24px;border:6px solid #fff}
+
+/* fried */
+#s-fried{background:#000;cursor:none}
+#s-fried h1{font:900 clamp(3rem,13vw,9rem) Impact,"Arial Black",sans-serif;color:#e00000;letter-spacing:4px}
+body:not(.safe) #s-fried h1{animation:jit .1s steps(2) infinite}
+#s-fried p{color:#888;margin-top:12px}
+
+/* repair */
+#s-repair{background:#000;cursor:none;font-family:"Segoe UI",Tahoma,sans-serif}
+#s-repair p{font-size:1.6rem;font-weight:300;margin-top:46px}
+.spin{position:relative;width:56px;height:56px}
+.spin i{position:absolute;inset:0;animation:rot 2.4s cubic-bezier(.4,.1,.6,.9) infinite;opacity:0}
+.spin i::before{content:"";position:absolute;top:0;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff}
+.spin i:nth-child(1){animation-delay:0s}.spin i:nth-child(2){animation-delay:.15s}.spin i:nth-child(3){animation-delay:.3s}.spin i:nth-child(4){animation-delay:.45s}.spin i:nth-child(5){animation-delay:.6s}
+@keyframes rot{0%{transform:rotate(0);opacity:1}70%{transform:rotate(360deg);opacity:1}100%{transform:rotate(360deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.b-claim{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- 0. Epilepsy warning -->
+<section id="warn" class="screen on">
+  <div class="box">
+    <h1>Photosensitivity warning</h1>
+    <p>This demo contains <b>flashing lights, strobing colors and glitch effects</b> that may trigger seizures in people with photosensitive epilepsy. If you or anyone near you has a history of seizures, do not use the normal mode.</p>
+    <p>Everything here is a harmless simulation. Nothing is installed, collected or sent anywhere. Reload the page (F5) at any time to leave. It also plays eerie music and sound effects; use the Sound button at the top right to mute.</p>
+    <div class="row">
+      <button class="b-safe" id="btn-safe">Reduced-flashing mode</button>
+      <button class="b-go" id="btn-go">I understand, start</button>
+    </div>
+  </div>
+</section>
+
+<!-- 1. Claim: banner ad drawn with CSS -->
+<section id="s-claim" class="screen">
+  <div class="ad">
+    <div class="sky"></div>
+    <div class="grass"></div>
+    <div id="crowd"></div>
+    <div class="ttl a">FREE</div>
+    <div class="ttl b">ROBUX</div>
+    <div class="hex"><i class="r1"></i><i class="r2"></i><i class="dt"></i></div>
+    <button class="go" id="btn-claim">CONTINUE</button>
+    <div class="strip">Free Robux Virus Example: a fake scam page, harmless demo. Not affiliated with any company.</div>
+  </div>
+</section>
+
+<!-- 2. Age -->
+<section id="s-age" class="screen scam">
+  <h1>Step 1</h1>
+  <h2>Enter your age to verify you’re human</h2>
+  <input id="age" type="number" min="1" max="120" placeholder="Your age" inputmode="numeric">
+  <div class="hint" id="ageHint"></div>
+  <button class="b-next" id="btn-age">Continue</button>
+</section>
+
+<!-- 3. Favorite game -->
+<section id="s-game" class="screen scam">
+  <h1>Step 2</h1>
+  <h2>What’s your favorite game?</h2>
+  <div class="chips" id="chips"></div>
+  <input id="game" type="text" maxlength="30" placeholder="Type a game">
+  <div class="hint" id="gameHint"></div>
+  <button class="b-next" id="btn-game">Continue</button>
+</section>
+
+<!-- 4. Mini game -->
+<section id="s-mini" class="screen scam">
+  <h1>Step 3</h1>
+  <h2>Catch 10 coins to unlock your Robux: <span id="score">0</span>/10</h2>
+  <div id="field"></div>
+</section>
+
+<!-- 5. Weird -->
+<section id="s-weird" class="screen"><div id="log"></div></section>
+
+<!-- 6. Fake launcher -->
+<section id="s-launch" class="screen"><div id="wins"></div></section>
+
+<!-- 7. Flashing -->
+<section id="s-flash" class="screen"></section>
+
+<!-- 8. BSOD -->
+<section id="s-bsod" class="screen">
+  <div class="in">
+    <div class="face">:(</div>
+    <p>Your device ran into a problem and needs to restart. We’re just collecting some error info, and then we’ll restart for you.</p>
+    <p><span id="pct">0</span>% complete</p>
+    <img class="qr" alt="" width="96" height="96" src="https://api.qrserver.com/v1/create-qr-code/?size=192x192&amp;data=Free%20Robux%20Virus%20Example%20-%20harmless%20demo&amp;color=ffffff&amp;bgcolor=0078d7&amp;margin=0&amp;qzone=0" onerror="this.removeAttribute('src');this.classList.add('fb')">
+    <small>For more information about this issue and possible fixes, visit your-robux-is-gone.invalid<br><br>If you call a support person, give them this info:<br>Stop code: FREE_ROBUX_EXCEPTION<br>What failed: robux_helper.sys</small>
+  </div>
+</section>
+
+<!-- 9. Fried -->
+<section id="s-fried" class="screen"><h1>ESTAS FRITO</h1><p>(You’re fried.)</p></section>
+
+<!-- 10. Repair, forever -->
+<section id="s-repair" class="screen">
+  <div class="spin"><i></i><i></i><i></i><i></i><i></i></div>
+  <p>Preparing Automatic Repair</p>
+</section>
+
+<button id="mute" hidden>Sound: on</button>
+
+<script>
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let safe = false, age = '', game = '', ac = null, master = null, muted = false;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  $(id).classList.add('on');
+}
+function beep(f, d, v = 0.03, t = 'square'){
+  if(!ac || safe) return;
+  try{
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = t; o.frequency.value = f; g.gain.value = v;
+    o.connect(g).connect(master);
+    o.start(); o.stop(ac.currentTime + d);
+  }catch(e){}
+}
+
+/* Deep error hit: sub-bass drop + growling saw + low thud, saturated so laptop speakers can hear it */
+function bass(vol = .5, dur = 1.4, f0 = 120){
+  if(!ac || safe) return;
+  const t = ac.currentTime;
+  const ws = ac.createWaveShaper(), k = new Float32Array(256);
+  for(let i = 0; i < 256; i++){ const x = i / 128 - 1; k[i] = Math.tanh(x * 3); }
+  ws.curve = k;
+  const out = ac.createGain(); out.gain.value = vol;
+  ws.connect(out); out.connect(master);
+  const sub = ac.createOscillator(), sg = ac.createGain();
+  sub.type = 'sine';
+  sub.frequency.setValueAtTime(f0, t);
+  sub.frequency.exponentialRampToValueAtTime(42, t + .4);
+  sg.gain.setValueAtTime(0, t); sg.gain.linearRampToValueAtTime(1, t + .01);
+  sg.gain.exponentialRampToValueAtTime(.001, t + dur);
+  sub.connect(sg); sg.connect(ws);
+  const gr = ac.createOscillator(), gg = ac.createGain(), lp = ac.createBiquadFilter();
+  gr.type = 'sawtooth';
+  gr.frequency.setValueAtTime(f0 / 2, t);
+  gr.frequency.exponentialRampToValueAtTime(30, t + .6);
+  lp.type = 'lowpass'; lp.frequency.value = 220;
+  gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.5, t + .01);
+  gg.gain.exponentialRampToValueAtTime(.001, t + dur * .75);
+  gr.connect(lp); lp.connect(gg); gg.connect(ws);
+  const n = ac.createBufferSource(), nb = ac.createBuffer(1, ac.sampleRate * .15, ac.sampleRate);
+  const d = nb.getChannelData(0);
+  for(let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  n.buffer = nb;
+  const nf = ac.createBiquadFilter(); nf.type = 'lowpass'; nf.frequency.value = 400;
+  const ng = ac.createGain(); ng.gain.value = .6;
+  n.connect(nf); nf.connect(ng); ng.connect(out);
+  sub.start(t); gr.start(t); n.start(t);
+  sub.stop(t + dur + .1); gr.stop(t + dur + .1);
+}
+
+/* Siren beeps: piercing two-tone alarm pulses that get faster, for the ESTAS FRITO screen */
+function siren(dur = 4.5, vol = .13){
+  if(!ac || safe) return;
+  const t = ac.currentTime;
+  const o = ac.createOscillator(), o2 = ac.createOscillator();
+  o.type = 'square'; o2.type = 'sawtooth';
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
+  const g = ac.createGain(); g.gain.setValueAtTime(0, t);
+  let x = 0, hi = true, step = .38;
+  while(x < dur){
+    const f = hi ? 1480 : 1040;
+    o.frequency.setValueAtTime(f, t + x);
+    o2.frequency.setValueAtTime(f * 1.005, t + x);
+    g.gain.setValueAtTime(vol, t + x);
+    g.gain.setValueAtTime(0, t + x + step * .82);
+    x += step; hi = !hi; step = Math.max(.12, step * .93);
+  }
+  g.gain.setValueAtTime(0, t + dur);
+  o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master);
+  o.start(t); o2.start(t); o.stop(t + dur + .1); o2.stop(t + dur + .1);
+}
+
+/* Classic BSOD sound: a frozen audio buffer looping a tiny chord fragment, a harsh endless buzz */
+let stuck = null;
+function stuckBuzz(){
+  if(!ac || safe || stuck) return;
+  const sr = ac.sampleRate, len = Math.floor(sr * .06);
+  const buf = ac.createBuffer(1, len, sr), d = buf.getChannelData(0);
+  const fs = [196, 233.1, 277.2, 392, 466.2];
+  for(let i = 0; i < len; i++){
+    let v = 0;
+    fs.forEach((f, j) => { v += Math.sin(2 * Math.PI * f * i / sr + j) / fs.length; });
+    d[i] = Math.max(-.85, Math.min(.85, v * 2.4));
+  }
+  const src = ac.createBufferSource();
+  src.buffer = buf; src.loop = true;
+  const g = ac.createGain(); g.gain.value = .22;
+  src.connect(g); g.connect(master); src.start();
+  stuck = {src, g};
+}
+function stopStuck(){
+  if(!stuck) return;
+  const t = ac.currentTime;
+  stuck.g.gain.setValueAtTime(stuck.g.gain.value, t);
+  stuck.g.gain.linearRampToValueAtTime(0, t + .02);
+  stuck.src.stop(t + .05);
+  stuck = null;
+}
+
+/* Suspicious music: a warped music-box lullaby over a dissonant drone */
+const mus = {on:false, mood:0, step:0, next:0, timer:null};
+const MEL = [0,3,7,3,12,10,7,3, 0,3,7,6,5,3,2,0]; // semitones above A3, minor with a tritone
+
+function mnote(t, semi, mood){
+  const f = 220 * Math.pow(2, semi / 12) * Math.pow(2, (Math.random() - .5) * mood * 0.03);
+  const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o2.type = 'triangle';
+  o.frequency.setValueAtTime(f, t);
+  if(mood >= 2) o.frequency.linearRampToValueAtTime(f * (1 - 0.02 * mood), t + 0.6);
+  o2.frequency.value = f * 2.005;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(.11, t + .01);
+  g.gain.exponentialRampToValueAtTime(.0008, t + 1.4);
+  o.connect(g); o2.connect(g); g.connect(mus.bus);
+  o.start(t); o2.start(t); o.stop(t + 1.5); o2.stop(t + 1.5);
+}
+function tickMusic(){
+  if(!mus.on) return;
+  while(mus.next < ac.currentTime + .3){
+    const m = mus.mood;
+    let semi = MEL[mus.step % MEL.length];
+    if(m >= 1 && Math.random() < .12 * m) semi += Math.random() < .5 ? 1 : -1; // wrong notes
+    if(!(m >= 2 && Math.random() < .2)) mnote(mus.next, semi, m);              // dropped notes
+    if(m >= 3 && Math.random() < .3) mnote(mus.next, semi - 6, m);              // tritone below
+    mus.step++;
+    mus.next += (0.36 - m * 0.03) * (m >= 2 ? 1 + (Math.random() - .5) * .3 : 1);
+  }
+}
+function startMusic(){
+  if(!ac || mus.on) return;
+  mus.on = true; mus.mood = 0; mus.step = 0; mus.next = ac.currentTime + .2;
+  const out = ac.createGain(); out.connect(master);
+  const bus = ac.createGain(); bus.connect(out);
+  const dl = ac.createDelay(1); dl.delayTime.value = .37;
+  const fb = ac.createGain(); fb.gain.value = .38;
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+  bus.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(out);
+  const dg = ac.createGain(); dg.gain.value = .02;
+  const df = ac.createBiquadFilter(); df.type = 'lowpass'; df.frequency.value = 220;
+  const d1 = ac.createOscillator(), d2 = ac.createOscillator();
+  d1.type = d2.type = 'sawtooth'; d1.frequency.value = 55; d2.frequency.value = 58.3; // beating semitone
+  d1.connect(df); d2.connect(df); df.connect(dg); dg.connect(out);
+  const lfo = ac.createOscillator(), lg = ac.createGain();
+  lfo.frequency.value = .2; lg.gain.value = .01; lfo.connect(lg); lg.connect(dg.gain);
+  d1.start(); d2.start(); lfo.start();
+  Object.assign(mus, {out, bus, dg, df, d1, d2, lfo});
+  mus.timer = setInterval(tickMusic, 100);
+}
+function setMood(m){
+  mus.mood = m;
+  if(!mus.on) return;
+  const t = ac.currentTime;
+  mus.dg.gain.setValueAtTime(mus.dg.gain.value, t);
+  mus.dg.gain.linearRampToValueAtTime([.02, .035, .055, .08][m] || .08, t + 1.5);
+  mus.df.frequency.linearRampToValueAtTime(220 + m * 160, t + 1.5);
+}
+function stopMusic(){
+  if(!mus.on) return;
+  mus.on = false; clearInterval(mus.timer);
+  const t = ac.currentTime;
+  mus.out.gain.setValueAtTime(mus.out.gain.value, t);
+  mus.out.gain.linearRampToValueAtTime(0, t + .08);
+  [mus.d1, mus.d2, mus.lfo].forEach(o => o.stop(t + .2));
+}
+function hum(){ // very faint low hum under the repair screen, forever
+  if(!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
+  o.type = 'sine'; o.frequency.value = 49; g.gain.value = .03;
+  l.frequency.value = .15; lg.gain.value = .02; l.connect(lg); lg.connect(g.gain);
+  o.connect(g); g.connect(master); o.start(); l.start();
+}
+$('mute').onclick = () => {
+  muted = !muted;
+  if(master) master.gain.value = muted ? 0 : 1;
+  $('mute').textContent = muted ? 'Sound: off' : 'Sound: on';
+};
+
+/* 0. Start */
+function start(isSafe){
+  safe = isSafe;
+  document.body.classList.toggle('safe', safe);
+  try{ ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination); ac.resume(); }catch(e){ ac = null; }
+  try{ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){}
+  show('s-claim');
+  buildAd();
+  $('mute').hidden = false;
+  startMusic();
+}
+$('btn-go').onclick = () => start(false);
+$('btn-safe').onclick = () => start(true);
+
+/* 1. Claim: build the blocky avatars of the banner */
+const CHARS = [
+ {x:-12,skin:'#e8b84a',hair:'#1c4ab8',shirt:'#2a58c8',pants:'#1b2d66',la:6,ra:-4},
+ {x:1.5,skin:'#efc19c',hair:'#4a2a14',shirt:'#e0609a',pants:'#efc19c',shoe:'#3a2a22',la:18,ra:-18,head:'<i class="hat"></i>',extra:'<i class="sk"></i><i class="pp" style="left:-34%"></i><i class="pp" style="right:-34%"></i>'},
+ {x:22,skin:'#d9a67a',hair:'#e8c21b',shirt:'#808690',pants:'#262b3b',extra:'<i class="bt"></i>'},
+ {x:39,skin:'#c98e5e',hair:'#3b2412',shirt:'#6e4b2c',pants:'#8a6a45',s:1.02,extra:'<i class="bt"></i>'},
+ {x:58,skin:'#f2c438',hair:'#151515',shirt:'#c9231d',pants:'#3a2018',s:1.04,ra:-12},
+ {x:86,skin:'#d9b27a',hair:'#222',shirt:'#3e9b3e',pants:'#2d6e2d',s:.95,z:1},
+ {x:80,skin:'#f2d34a',hair:'#f2d34a',shirt:'#e8a800',pants:'#2056b0',z:3}
+];
+function buildAd(){
+  const el = $('crowd');
+  if(el.children.length) return;
+  el.innerHTML = CHARS.map(c =>
+    '<div class="rb" style="--x:' + c.x + 'cqw;--skin:' + c.skin + ';--hair:' + c.hair + ';--shirt:' + c.shirt +
+    ';--pants:' + c.pants + ';--shoe:' + (c.shoe || '#f4f4f4') + ';--s:' + (c.s || 1) + ';--z:' + (c.z || 2) +
+    ';--la:' + (c.la || 3) + 'deg;--ra:' + (c.ra || -3) + 'deg">' +
+    '<div class="hd"><i class="hr"></i>' + (c.head || '') + '</div>' +
+    '<div class="ar l"></div><div class="tr"></div><div class="ar r"></div>' +
+    '<div class="lg l"></div><div class="lg r"></div>' + (c.extra || '') + '</div>').join('');
+}
+$('btn-claim').onclick = () => show('s-age');
+
+/* 2. Age */
+$('btn-age').onclick = () => {
+  const v = parseInt($('age').value, 10);
+  if(!v || v < 1 || v > 120){ $('ageHint').textContent = 'Please enter a valid age.'; return; }
+  age = v; show('s-game');
+};
+
+/* 3. Game */
+['Adopt Me!','Blox Fruits','Brookhaven','Doors','Other'].forEach(n => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.textContent = n;
+  b.onclick = () => { if(n !== 'Other') $('game').value = n; else $('game').focus(); };
+  $('chips').appendChild(b);
+});
+$('btn-game').onclick = () => {
+  const v = $('game').value.trim();
+  if(!v){ $('gameHint').textContent = 'Please tell us your favorite game.'; return; }
+  game = v; show('s-mini'); miniGame();
+};
+
+/* 4. Mini game */
+function miniGame(){
+  let score = 0;
+  const field = $('field');
+  field.innerHTML = '';
+  const spawn = setInterval(() => {
+    const c = document.createElement('button');
+    c.className = 'c'; c.textContent = 'R$';
+    c.style.left = Math.random() * (field.clientWidth - 60) + 'px';
+    c.style.top = Math.random() * (field.clientHeight - 60) + 'px';
+    c.onclick = e => {
+      e.stopPropagation();
+      c.remove(); score++; $('score').textContent = score;
+      if(score >= 10){ clearInterval(spawn); field.innerHTML = ''; weird(); }
+    };
+    field.appendChild(c);
+    setTimeout(() => c.remove(), 1600);
+  }, 650);
+}
+
+/* 5. Things start getting weird */
+async function weird(){
+  show('s-weird');
+  const log = $('log');
+  const lines = [
+    ['Verifying your account...'],
+    ['Account verified. Adding 10,000 R$...'],
+    ['Age: ' + age + '. Favorite game: ' + game + '. Noted.'],
+    ['Please do not close this tab.', 'g1'],
+    ['Why did you tell me your age?', 'g1', true],
+    ['Installing robux_helper.exe...', 'g2'],
+    ['You liked ' + game + ', didn’t you?', 'g2', true],
+    ['Your cursor feels heavier now.', 'g2', true],
+    ['I can see your desktop.', 'g3', true],
+    ['Opening Roblox for you.', 'g3', true]
+  ];
+  const titles = ['Free Robux', 'Don’t look away', 'Fr33 R0bux', 'ARE YOU STILL THERE'];
+  let ti = 0;
+  for(const [txt, g, bad] of lines){
+    if(g){ document.body.classList.add(g); setMood(+g[1]); }
+    const d = document.createElement('div');
+    d.textContent = '> ' + txt;
+    if(bad) d.className = 'bad';
+    log.appendChild(d);
+    document.title = titles[ti++ % titles.length];
+    if(bad) bass(.3, .8, 100); else beep(440, 0.12, 0.025, 'sawtooth');
+    await wait(1400);
+  }
+  launch();
+}
+
+/* 6. Fake launcher opens */
+async function launch(){
+  show('s-launch');
+  const wins = $('wins');
+  wins.innerHTML = '';
+  const w = mkWin('Roblox', 'Starting Roblox... <div class="prog"><i id="pbar"></i></div>', 'calc(50% - 170px)', '30%');
+  const rnd = (a, b) => (a + Math.random() * (b - a)) + '%';
+  const errs = [
+    'Error 277: You were disconnected from the game.',
+    'Roblox has stopped working.',
+    'Failed to load experience "Free Robux".',
+    'robux_helper.exe is using 100% of your CPU.',
+    'Error 610: This window cannot be closed.',
+    'Unexpected client behavior detected.'
+  ];
+  const titles = ['Roblox', 'Roblox Crash Handler', 'Error'];
+  let n = 0, done = false;
+  const spawner = (async () => {
+    while(!done){
+      n++;
+      if(n % 3 === 0){
+        mkWin('Roblox', '<div class="gv"></div>Loading experience...<div class="prog auto"><i></i></div>', rnd(2, 62), rnd(4, 62));
+      }else{
+        mkWin(titles[1 + n % 2], errs[n % errs.length], rnd(2, 62), rnd(4, 62), true);
+        if(n % 4 === 1) bass(.35, .6, 140 - Math.min(n, 30) * 2);
+      }
+      if(wins.children.length > 60) wins.children[1].remove();
+      await wait(Math.max(110, 420 - n * 12));
+    }
+  })();
+  let p = 0;
+  while(p < 99){
+    p += 1 + Math.random() * 2.5; if(p > 99) p = 99;
+    $('pbar').style.width = p + '%';
+    await wait(120);
+  }
+  await wait(900);
+  wins.appendChild(w);
+  w.classList.add('err');
+  bass(.7, 1.6, 115);
+  w.querySelector('.body').innerHTML = 'Roblox is not responding.<br>robux_helper.exe has taken control of this window.';
+  await wait(1200);
+  done = true; await spawner;
+  await wait(700);
+  flash();
+}
+function mkWin(title, html, left, top, err){
+  const w = document.createElement('div');
+  w.className = 'win' + (err ? ' err' : '');
+  w.style.left = left; w.style.top = top;
+  w.innerHTML = '<div class="bar"><span>' + title + '</span><span>X</span></div><div class="body">' + html + '</div>';
+  $('wins').appendChild(w);
+  return w;
+}
+
+/* 7. Flashing lights */
+async function flash(){
+  document.body.classList.remove('g1','g2','g3');
+  show('s-flash');
+  const f = $('s-flash');
+  if(safe){
+    f.classList.add('pulse');
+    await wait(5000);
+    f.classList.remove('pulse');
+  }else{
+    const colors = ['#fff', '#000', '#f00', '#000', '#0ff', '#000', '#ff0', '#000'];
+    const end = Date.now() + 4500;
+    let i = 0;
+    while(Date.now() < end){
+      f.style.background = colors[i++ % colors.length];
+      if(i % 4 === 1) bass(.3, .25, 95);
+      await wait(70);
+    }
+    f.style.background = '#000';
+  }
+  bsod();
+}
+
+/* 8. Blue screen */
+async function bsod(){
+  show('s-bsod');
+  stopMusic();
+  stuckBuzz();
+  document.title = 'Problem detected';
+  for(let p = 0; p <= 100; p++){
+    $('pct').textContent = p;
+    await wait(p % 17 === 0 ? 350 : 55);
+  }
+  await wait(600);
+  fried();
+}
+
+/* 9. ESTAS FRITO */
+async function fried(){
+  show('s-fried');
+  stopStuck();
+  bass(1, 2.4, 150);
+  siren(4.5);
+  await wait(4500);
+  repair();
+}
+
+/* 10. Stuck on repair forever */
+function repair(){
+  document.title = 'Preparing Automatic Repair';
+  show('s-repair');
+  hum();
+}
+</script>
+</body>
+</html>
